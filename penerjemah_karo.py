@@ -13,8 +13,8 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 
 # ---------- 1. VARIABEL, TIPE DATA, ARRAY ----------
-NAMA_APLIKASI = "Penerjemah Karo → Indonesia"          # str
-TANDA_BACA = (".", ",", "!", "?", ";", ":")            # tuple
+NAMA_APLIKASI = "Penerjemah Bahasa Batak Karo ke Bahasa Indonesia"
+TANDA_BACA = (".", ",", "!", "?", ";", ":")
 FILE_KAMUS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kamus.json")
 
 
