@@ -4,28 +4,28 @@ import re
 import tkinter as tk
 from tkinter import ttk, messagebox
 
-# ---------- 1. VARIABEL, TIPE DATA, ARRAY ----------
+# Variabel, Tipe data, Array
 NAMA_APLIKASI = "Penerjemah Bahasa Batak Karo ke Bahasa Indonesia"
-TANDA_BACA = (".", ",", "!", "?", ";", ":")
+TANDA_BACA = (".", ",", "!", "?", ";", ":", "'", '"', "(", ")", "[", "]", "{", "}", "-", "_", "/", "\\")
 FILE_KAMUS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kamus.json")
 
 
-# ---------- 4. FUNCTION ----------
+# Function - Gabungkan kata jadi kalimat
 def rapikan_kalimat(daftar_kata):
     """Gabungkan kata jadi kalimat; tanda baca menempel, huruf awal kapital."""
     kalimat = ""
-    for kata in daftar_kata:                           # 3. perulangan
-        if kalimat == "" or kata in TANDA_BACA:        # 2. pengkondisian
+    for kata in daftar_kata:                            # Perulangan - mengecek jika ada kata tambahan
+        if kalimat == "" or kata in TANDA_BACA:         # Pengkondisian - Jika ada kata tambahan atau tanda baca, maka tidak ada spasi di depannya
             kalimat += kata
         else:
             kalimat += " " + kata
     return kalimat[:1].upper() + kalimat[1:]
 
 
-# ---------- 6. STACK (HISTORY) & QUEUE (5. OOP) ----------
+# Stack - History terjemahan kata (LIFO)
 class Stack:
-    """LIFO - dipakai untuk menyimpan HISTORY (riwayat) terjemahan.
-    Terjemahan terbaru ada di puncak stack, jadi tampil paling atas."""
+    # Dipakai untuk menyimpan HISTORY (riwayat) terjemahan.
+    # Terjemahan terbaru ada dan tampil di stack paling atas.
     def __init__(self):
         self.data = []
 
@@ -44,9 +44,8 @@ class Stack:
     def bersihkan(self):
         self.data.clear()
 
-
+# Queue - Fungsi antrian penerjemah. (FIFO)
 class Queue:
-    """FIFO - dipakai untuk antrian kalimat."""
     def __init__(self):
         self.data = []
 
@@ -63,7 +62,7 @@ class Queue:
         self.data.clear()
 
 
-# ---------- 5. OOP: KAMUS & PENERJEMAH ----------
+# OOP - KAMUS & PENERJEMAH
 class Kamus:
     """Membaca & menyimpan database kamus.json."""
     def __init__(self, file_data=FILE_KAMUS):
@@ -291,6 +290,6 @@ if __name__ == "__main__":
     try:
         kamus = Kamus()
     except (OSError, ValueError, KeyError) as galat:
-        messagebox.showerror(NAMA_APLIKASI, f"Gagal memuat kamus.json:\n{galat}")
+        messagebox.showerror(NAMA_APLIKASI, f"Gagal memuat kamus.json:\n\n{galat}")
     else:
         Aplikasi(Penerjemah(kamus)).mainloop()
