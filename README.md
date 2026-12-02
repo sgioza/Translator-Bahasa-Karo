@@ -1,7 +1,7 @@
 # Translator-Bahasa-Karo
 
 
-PENERJEMAH BAHASA BATAK KARO KE BAHASA INDONESIA
+<b>PENERJEMAH BAHASA BATAK KARO KE BAHASA INDONESIA</b>
 
 Jalankan: python penerjemah_karo.py
 
